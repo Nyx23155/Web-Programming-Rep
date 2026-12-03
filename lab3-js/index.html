@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна робота 3, варіант 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #pic {
+            width: 400px;
+            height: 300px;
+            border: 3px solid #333;
+        }
+
+        table {
+            margin: 15px auto;
+            border-collapse: collapse;
+        }
+
+        td {
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        td.light {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        td.dark {
+            background-color: #555555;
+            color: #ffffff;
+        }
+
+        input {
+            width: 70px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Зміна зображень</h1>
+    <img id="pic" src="images/1.jpg" alt="картинка">
+
+    <h1>Таблиця 10 на 10</h1>
+    <div>
+        Від: <input type="number" id="min" value="1">
+        До: <input type="number" id="max" value="100">
+        <button onclick="createTable()">Створити таблицю</button>
+    </div>
+    <div id="result"></div>
+
+    <script>
+        var images = ["images/1.jpg", "images/2.jpg", "images/3.jpg"];
+        var current = 0;
+        var pic = document.getElementById("pic");
+
+        var seconds = Number(prompt("Введіть інтервал зміни зображень у секундах", "3"));
+        if (!seconds || seconds <= 0) {
+            seconds = 3;
+        }
+
+        function setBackground() {
+            var hour = new Date().getHours();
+            var body = document.body;
+
+            if (hour >= 6 && hour < 12) {
+                body.style.backgroundColor = "#ffe9a8";
+                body.style.color = "#000000";
+            } else if (hour >= 12 && hour < 18) {
+                body.style.backgroundColor = "#bfe3ff";
+                body.style.color = "#000000";
+            } else if (hour >= 18 && hour < 23) {
+                body.style.backgroundColor = "#f4a77c";
+                body.style.color = "#000000";
+            } else {
+                body.style.backgroundColor = "#1c2541";
+                body.style.color = "#ffffff";
+            }
+        }
+
+        function nextImage() {
+            current = (current + 1) % images.length;
+            pic.src = images[current];
+            setBackground();
+        }
+
+        setBackground();
+        setInterval(nextImage, seconds * 1000);
+
+        function createTable() {
+            var min = parseInt(document.getElementById("min").value);
+            var max = parseInt(document.getElementById("max").value);
+
+            if (isNaN(min) || isNaN(max) || min > max) {
+                alert("Введіть коректний діапазон");
+                return;
+            }
+
+            var html = "<table>";
+            for (var i = 0; i < 10; i++) {
+                html += "<tr>";
+                for (var j = 0; j < 10; j++) {
+                    var number = Math.floor(Math.random() * (max - min + 1)) + min;
+                    var cls = (i + j) % 2 === 0 ? "light" : "dark";
+                    html += '<td class="' + cls + '">' + number + "</td>";
+                }
+                html += "</tr>";
+            }
+            html += "</table>";
+
+            document.getElementById("result").innerHTML = html;
+        }
+    </script>
+
+</body>
+</html>
