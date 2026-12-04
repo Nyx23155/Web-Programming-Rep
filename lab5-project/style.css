@@ -1,0 +1,305 @@
+/* кольори сайту */
+:root {
+    --bg: #0e141b;
+    --panel: #161e29;
+    --panel-alt: #1c2633;
+    --border: #263446;
+    --text: #d7dee8;
+    --muted: #9fb0c3;
+    --green: #2f7d1a;
+    --green-bright: #7ddc4f;
+    --blue: #1a73b8;
+    --link: #6db8ff;
+}
+
+/* базові налаштування */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+a {
+    color: var(--link);
+}
+
+/* шапка та меню */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem max(1rem, calc((100% - 62rem) / 2));
+    background-color: #0a0f15;
+    border-bottom: 3px solid var(--green);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #ffffff;
+}
+
+header h1::before {
+    content: "";
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-right: 0.5rem;
+    background-color: var(--green-bright);
+    border-radius: 0.2rem;
+}
+
+header h1 span {
+    color: var(--green-bright);
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.3rem 0;
+    margin: 0 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* великий блок на головній сторінці */
+.hero {
+    padding: 2.5rem max(1rem, calc((100% - 62rem) / 2));
+    background: linear-gradient(135deg, #17331f, #16283d);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero h2 {
+    margin: 0 0 0.75rem;
+    font-size: 2rem;
+    color: #ffffff;
+}
+
+.hero p {
+    max-width: 40rem;
+    margin: 0 0 1.25rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.65rem 1.5rem;
+    background-color: var(--blue);
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 0.4rem;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #2386d1;
+}
+
+/* навігаційний ланцюжок */
+.breadcrumb {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.breadcrumb a {
+    margin-right: 0.3rem;
+}
+
+.breadcrumb span {
+    margin-left: 0.3rem;
+    color: #ffffff;
+}
+
+/* основна частина та бічний блок */
+.container {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+    display: flex;
+    gap: 1.5rem;
+}
+
+main {
+    flex: 3;
+    min-width: 0;
+}
+
+/* зелені смуги заголовків як на форумах */
+main h2 {
+    margin: 0 0 1rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--green);
+    border-radius: 0.4rem;
+    font-size: 1.25rem;
+    color: #ffffff;
+}
+
+main h3 {
+    margin-top: 0;
+    color: #ffffff;
+}
+
+article,
+section {
+    margin-bottom: 1.5rem;
+}
+
+aside {
+    flex: 1;
+    align-self: flex-start;
+    padding: 1rem 1.25rem;
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+}
+
+aside h2 {
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--green);
+    font-size: 1.1rem;
+    color: #ffffff;
+}
+
+aside h2:not(:first-child) {
+    margin-top: 1.25rem;
+}
+
+/* картки та рядки з текстом */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+.card,
+.block {
+    padding: 1rem 1.25rem;
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.card {
+    margin-bottom: 0;
+}
+
+.card:hover,
+.block:hover {
+    border-color: var(--green-bright);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card a::after {
+    content: " \2192";
+}
+
+/* список термінів і ролей */
+dt {
+    font-weight: bold;
+    color: var(--green-bright);
+}
+
+dd {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+}
+
+/* таблиця порівняння */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--panel);
+}
+
+caption {
+    padding: 0.5rem 0;
+    text-align: left;
+    font-weight: bold;
+    color: var(--muted);
+}
+
+th,
+td {
+    border: 1px solid var(--border);
+    padding: 0.6rem;
+    text-align: left;
+}
+
+thead th {
+    background-color: var(--green);
+    color: #ffffff;
+}
+
+tbody th {
+    color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--panel-alt);
+}
+
+/* підвал */
+footer {
+    padding: 1.25rem 1rem;
+    background-color: #0a0f15;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* адаптивність для вузьких екранів */
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+}
